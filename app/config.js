@@ -1,13 +1,12 @@
-/* Us Two — Firebase settings.
-   Paste the values from your Firebase project here (see README.md, Part 1).
+/* Us Two — Firebase settings for the public version (project: ustwo-public).
    These values are safe to publish: who can read what is decided by firestore.rules. */
 window.US_CONFIG = {
   firebase: {
-    apiKey: "PASTE_API_KEY",
-    authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-    projectId: "PASTE_PROJECT_ID",
-    storageBucket: "PASTE_PROJECT_ID.firebasestorage.app",
-    messagingSenderId: "PASTE_SENDER_ID",
-    appId: "PASTE_APP_ID"
+    apiKey: "AIzaSyBrQjgVQ6Foqt1RgkKzpeX9smqiWjLjbrA",
+    authDomain: "ustwo-public.firebaseapp.com",
+    projectId: "ustwo-public",
+    storageBucket: "ustwo-public.firebasestorage.app",
+    messagingSenderId: "558809919846",
+    appId: "1:558809919846:web:f605ca8ca4ff1f548598a7"
   }
 };

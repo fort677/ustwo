@@ -11,6 +11,8 @@ Anyone can sign up. Each person starts a **space** or joins one with a six-lette
 It runs on **GitHub Pages** (the website) with **Firebase** (sign-in and the database). Setup takes about 20 minutes and you only do it once.
 
 > This uses its own Firebase project, separate from the private `us-two` app, so the two never mix.
+>
+> **Already done for fort677:** the Firebase project `ustwo-public` is set up (Google and email sign-in, Firestore in europe-west1, the rules published, `fort677.github.io` authorised) and its settings are in `app/config.js`. The steps below are for anyone making their own copy.
 
 ---
 
