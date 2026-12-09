@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Us Two · a private little app for you and your person</title>
+<meta name="claude:search" content="A landing page for Us Two, a private app for couples and best friends. Visitors tap a mood to see two cartoon faces react, open sample open-when love letters, and switch between seven colour themes. Berry and blush colours with sunflower accents, like a pen-pal stationery set.">
+<!-- claude:search is only used when this page is previewed on claude.ai; it does nothing on GitHub Pages. -->
+<meta name="description" content="Us Two is a free, private app for couples and best friends: share your mood, leave letters for later, play games and keep your memories in one place.">
+<meta name="theme-color" content="#7a1240">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/skins.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="logo" href="#">
+      <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C3 14 2 8 6 5.5 9 3.6 11 5.5 12 7c1-1.5 3-3.4 6-1.5 4 2.5 3 8.5-6 15.5z" fill="var(--sun)"/></svg>
+      Us Two
+    </a>
+    <div class="links">
+      <a href="#inside">What's inside</a>
+      <a href="#letters">Letters</a>
+      <a href="#themes">Themes</a>
+      <a href="#private">Privacy</a>
+      <a href="#get">Get started</a>
+    </div>
+    <a class="btn ghost" href="app/">Sign in</a>
+  </nav>
+
+  <div class="wrap hero">
+    <div class="hero-copy">
+      <h1>A little app for just the two of you.</h1>
+      <p class="lede">For you and your partner, or you and your best friend. Tell each other how you feel, leave letters for later, play silly games and keep your songs and photos in one place. Nobody else can see in.</p>
+      <div class="ctas">
+        <a class="btn sun" href="app/">Start your space</a>
+        <a class="btn ghost" href="#get">How it works</a>
+      </div>
+    </div>
+
+    <div class="stage" aria-label="Try the mood check-in">
+      <div class="who" id="who" role="group" aria-label="Who is it for?"><button type="button" data-who="couple" aria-pressed="true">Partner</button><button type="button" data-who="friends" aria-pressed="false">Friend</button></div>
+      <div class="pair">
+        <figure class="person">
+          <div class="face-slot" id="faceMe"></div>
+          <figcaption>You</figcaption>
+        </figure>
+        <svg class="beat" width="54" height="54" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C3 14 2 8 6 5.5 9 3.6 11 5.5 12 7c1-1.5 3-3.4 6-1.5 4 2.5 3 8.5-6 15.5z" fill="var(--sun)"/></svg>
+        <figure class="person">
+          <div class="face-slot" id="faceThem"></div>
+          <figcaption id="themCap">Your person</figcaption>
+        </figure>
+      </div>
+      <p class="reply hand" id="reply" aria-live="polite">Pick how you feel. They'll see it on their phone.</p>
+      <div class="moods" id="moods" role="group" aria-label="How are you feeling?"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap block" id="inside">
+    <div class="head">
+      <h2>Everything in it</h2>
+      <p class="mute">Ten small things that make a long day feel shorter. Pick partner or friend when you start, and the wording and games change to fit.</p>
+    </div>
+    <ul class="index">
+      <li><span class="dot" style="--c:#ffc533"></span><div><b>Mood check-ins</b><p>Tap a face, add a note. Their phone gets a nudge.</p></div></li>
+      <li><span class="dot" style="--c:#5b8def"></span><div><b>Question of the day</b><p>One question for you both. Answers stay hidden until you've each replied.</p></div></li>
+      <li><span class="dot" style="--c:#ff7a9a"></span><div><b>Love letters</b><p>Write now, seal it with an "open when", read it when it's needed.</p></div></li>
+      <li><span class="dot" style="--c:#f5a3c7"></span><div><b>Love jar</b><p>Drop in small notes. Pull one out on a bad day. For friends it's a note jar.</p></div></li>
+      <li><span class="dot" style="--c:#e6a723"></span><div><b>Songs</b><p>A shared playlist of the songs that are about you two.</p></div></li>
+      <li><span class="dot" style="--c:#3cc6a0"></span><div><b>Photo memories</b><p>Polaroids with a caption and a date, shrunk to save data.</p></div></li>
+      <li><span class="dot" style="--c:#a493ff"></span><div><b>Six games</b><p>Tic-tac-toe, would you rather, deep questions and more, played across both phones.</p></div></li>
+      <li><span class="dot" style="--c:#ff9f43"></span><div><b>Reminders</b><p>Anniversaries, birthdays, that thing you promised to do.</p></div></li>
+      <li><span class="dot" style="--c:#7fb7a4"></span><div><b>Date and hangout ideas</b><p>Can't decide? Spin for one, in or out, cheap or fancy.</p></div></li>
+      <li><span class="dot" style="--c:#c9a7ff"></span><div><b>Six themes</b><p>Pink, dark, white, lavender, rose gold or midnight blue. You each pick your own.</p></div></li>
+    </ul>
+  </section>
+
+  <section class="letters-band" id="letters">
+    <div class="wrap block">
+      <div class="head">
+        <h2>Letters that wait for the right moment</h2>
+        <p class="mute">Write it today. Label it "open when you're sad" or "open when you miss me". It sits sealed until they need it. Tap an envelope to read a sample.</p>
+      </div>
+      <div class="envelopes" id="envelopes"></div>
+      <article class="paper" id="paper" hidden tabindex="-1">
+        <p class="paper-when mute" id="paperWhen"></p>
+        <div class="hand" id="paperBody"></div>
+        <button class="btn plain" id="paperClose" type="button">Fold it back</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap block" id="themes">
+    <div class="head">
+      <h2>Make it look like you two</h2>
+      <p class="mute">The app comes with six themes. Try one here and this whole page changes with it.</p>
+    </div>
+    <div class="swatches" id="swatches" role="group" aria-label="Themes"></div>
+    <p class="now mute" id="themeNow" aria-live="polite"></p>
+  </section>
+
+  <section class="wrap block" id="private">
+    <div class="head">
+      <h2>Private by design</h2>
+    </div>
+    <div class="trio">
+      <div>
+        <h3>Just the two of you</h3>
+        <p>Every space holds two people. You start it, they join with your invite code, and nobody else can open anything inside.</p>
+      </div>
+      <div>
+        <h3>Free, no ads</h3>
+        <p>Sign up with Google or an email address. No card, no ads, nothing to download from an app store.</p>
+      </div>
+      <div>
+        <h3>Feels like an app</h3>
+        <p>Add it to your home screen and it opens full screen with its own icon, and it can ping you when they check in.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" id="get">
+    <div class="head">
+      <h2>Get started</h2>
+    </div>
+    <ol class="steps">
+      <li><b>Create an account</b><span>Tap Start your space and sign up with Google, or your email and a password.</span></li>
+      <li><b>Start your space</b><span>Choose partner or friend. You get a six-letter invite code.</span></li>
+      <li><b>Send them the code</b><span>They sign up, then type the code in or tap your invite link. That's it, you're paired.</span></li>
+      <li><b>Add it to your home screen</b><span>iPhone: Share, then Add to Home Screen. Android: ⋮, then Install app. Then turn on notifications in the Us tab.</span></li>
+    </ol>
+    <a class="btn pri" href="app/">Start your space</a>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="hand big">Made with love in Lagos.</p>
+    <p class="mute">Designed and built by Fortune Amadiugo. The code is on <a href="https://github.com/fort677/ustwo">GitHub</a>.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

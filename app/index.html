@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Us Two</title>
+<meta name="theme-color" content="#7a1240">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, playful, private — a shared notebook for two.
+   IDEA: pen-pal stationery: mood faces, sealed envelopes, a love jar, polaroids, a games box.
+   PICTURE: the two of you as big mood faces side by side with a beating heart between.
+   COLOUR and TYPE: deep berry band, blush ground, sunflower accent; Fraunces + DM Sans + Caveat handwriting.
+   LAYOUT: berry header, faces hero, sticky tabs, one calm panel per tab. */
+:root{color-scheme:light dark;--bg:light-dark(#fff4f6,#1a0a12);--ink:light-dark(#2a0b16,#fbe9ee);--mute:light-dark(#83566a,#c9a3b0);--card:light-dark(#fff,#2a1220);--line:light-dark(#f1cfd8,#46202f);--berry:light-dark(#7a1240,#3d0920);--pri:light-dark(#7a1240,#ff7a9a);--onpri:light-dark(#fff,#2a0b16);--sun:#ffc533;--blush:light-dark(#ffe1e7,#33141f);--paper:light-dark(#fffdf6,#2c1a21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bodybg,var(--bg));color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--fd,Fraunces),Georgia,serif;font-weight:700;line-height:1.1;margin:0 0 .5em;text-wrap:balance}
+h2{font-size:28px}h3{font-size:20px;margin-top:1.4em}
+.hand{font-family:Caveat,cursive;font-size:22px;line-height:1.25;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+textarea{min-height:180px;resize:vertical}
+label{display:block;font-weight:500;font-size:14px;color:var(--mute);margin:12px 0 4px}
+button{cursor:pointer;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:0 18px;font-weight:500}
+button.pri{background:var(--pri);color:var(--onpri);border-color:transparent;font-weight:700}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.mute{color:var(--mute)}.small{font-size:13px}
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff4f6;--ink:#2a0b16;--mute:#83566a;--card:#fff;--line:#f1cfd8;--berry:#7a1240;--pri:#7a1240;--onpri:#fff;--blush:#ffe1e7;--paper:#fffdf6}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+
+<style>
+.top{background:var(--topbg,var(--berry));color:#fff;padding:22px 0 0}
+.top h1{font-family:var(--fh,var(--fd,Fraunces)),Georgia,serif}
+.skinb{position:absolute;top:14px;right:max(4vw,16px);background:rgba(0,0,0,.25);color:#fff;border-color:rgba(255,255,255,.35);min-height:38px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:0 14px;font-weight:700}
+.top{position:relative}
+.top .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(32px,6vw,48px);margin:0;padding-right:110px}
+.top .sub{color:var(--subc,#ffd7e1);margin:4px 0 0}
+.nud{display:flex;flex-wrap:wrap;gap:8px}
+.nud button{background:rgba(0,0,0,.32);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#fff;border-color:rgba(255,255,255,.35);display:inline-flex;gap:8px;align-items:center}
+.nud button:hover{background:rgba(0,0,0,.5)}
+.inbox{width:100%;color:var(--subc,#ffd7e1);font-size:14px;min-height:22px;margin-top:2px}
+.banner{background:var(--sun);color:#2a0b16;padding:10px max(4vw,16px);font-weight:500;text-align:center}
+</style>
+<style>
+.scode{font:700 34px/1.1 var(--fd,Fraunces),Georgia,serif;letter-spacing:.14em;color:var(--pri);margin:4px 0 8px}
+.pbox{border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-top:14px;background:var(--card)}
+#pjc{text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+#pjc::placeholder{text-transform:none;letter-spacing:normal;font-weight:400}
+.kinds{display:flex;gap:10px;flex-wrap:wrap}
+.kinds label{display:flex;align-items:center;gap:8px;margin:0;padding:10px 14px;border:1.5px solid var(--line);border-radius:999px;color:var(--ink);font-size:15px;cursor:pointer}
+.kinds input{width:auto;accent-color:var(--pri)}
+.kinds label:has(input:checked){border-color:var(--pri);box-shadow:0 0 0 2px var(--pri)}
+[data-kind=friends] .c-only{display:none!important}
+</style>
+<div id="banner" class="banner" hidden></div>
+<header class="top"><a class="skinb" href="#ustwo" id="skinb"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-1 1-2-.7-1.2 0-2.5 1.5-2.5H17a4 4 0 0 0 4-4C21 7 17 3 12 3z" fill="#fff"/><circle cx="7.5" cy="11" r="1.6" fill="#ff4d6d"/><circle cx="10" cy="7" r="1.6" fill="#ffc533"/><circle cx="15" cy="7" r="1.6" fill="#3cc6a0"/></svg>Theme</a><div class="wrap">
+  <div><h1>Us Two</h1><p class="sub" id="sub">Your little shared corner</p></div>
+  <div class="nud" aria-label="Send something">
+    <button data-nudge="kiss" class="c-only"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C3 14 2 8 6 5.5 9 3.6 11 5.5 12 7c1-1.5 3-3.4 6-1.5 4 2.5 3 8.5-6 15.5z" fill="#ff7a9a"/></svg>Send a kiss</button>
+    <button data-nudge="hug"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#ffc533" stroke-width="2.5"/><path d="M8 13q4 4 8 0" stroke="#ffc533" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>Send a hug</button>
+    <button data-nudge="think"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="9" r="6" fill="#fff" opacity=".85"/><circle cx="6" cy="17" r="2.4" fill="#fff" opacity=".85"/><circle cx="3" cy="21" r="1.3" fill="#fff" opacity=".85"/></svg>Thinking of you</button>
+  </div>
+  <p class="inbox" id="inbox"></p>
+</div></header>
+
+<style>
+.hero{background:linear-gradient(var(--berry) 0 64px,var(--bg) 64px)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(8px,2vw,24px);align-items:center;background:var(--blush);border-radius:28px;padding:clamp(18px,3vw,32px);box-shadow:0 10px 30px rgba(122,18,64,.12)}
+.pc{text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.pc .face{width:clamp(92px,20vw,150px);height:auto;filter:drop-shadow(0 6px 0 rgba(0,0,0,.08))}
+.pn{font-family:var(--fd,Fraunces),serif;font-weight:700;font-size:20px;margin-top:6px}
+.pm{font-weight:700;font-size:17px}
+.lvl{color:var(--pri);letter-spacing:2px;font-size:12px;white-space:nowrap}
+.pc .hand{margin:4px 0 0;max-width:30ch}
+.pt{font-size:13px;color:var(--mute)}
+.beat{width:clamp(34px,6vw,54px);animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.float{position:fixed;bottom:0;pointer-events:none;animation:up 2.6s ease-out forwards;z-index:50}
+@keyframes up{to{transform:translateY(-85vh) rotate(20deg);opacity:0}}
+</style>
+<section class="hero"><div class="wrap"><div class="duo" id="duo"></div></div></section>
+
+<style>
+.tabs{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1.5px solid var(--line);margin-top:22px}
+.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;color:var(--mute);text-decoration:none;font-weight:700;padding:14px 12px 12px;border-bottom:3px solid transparent;display:flex;gap:6px;align-items:center}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--pri)}
+.bd{background:var(--pri);color:var(--onpri);border-radius:999px;font-size:12px;min-width:20px;height:20px;display:inline-grid;place-items:center;padding:0 6px}
+.bd:empty{display:none}
+.tab{padding:28px 0 60px}.tab[hidden]{display:none}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:20px}
+.empty{color:var(--mute);padding:18px;border:1.5px dashed var(--line);border-radius:16px;text-align:center}
+ul.clean{list-style:none;margin:0;padding:0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--blush);padding:4px;border-radius:22px;margin-bottom:12px}
+.seg button{border:0;background:transparent;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.x{border:0;background:transparent;color:var(--mute);min-height:36px;padding:0 10px;font-size:13px}
+details summary{cursor:pointer;font-weight:700;color:var(--pri);padding:10px 0}
+</style>
+<nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs">
+  <a href="#checkin">Mood</a><a href="#today">Today <span class="bd" id="b-today"></span></a><a href="#music">Music <span class="bd" id="b-music"></span></a><a href="#letters">Letters <span class="bd" id="b-letters"></span></a><a href="#memories">Memories</a><a href="#games">Games <span class="bd" id="b-games"></span></a><a href="#reminders">Reminders <span class="bd" id="b-rem"></span></a><a href="#ustwo">Us</a>
+</div></nav>
+
+<main class="wrap">
+
+<style>
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.mg button{border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;min-height:96px;font-size:13px;font-weight:700}
+.mg button svg{width:48px;height:48px}
+.mg button[aria-pressed=true]{border-color:var(--pri);background:var(--blush);box-shadow:inset 0 0 0 1.5px var(--pri)}
+input[type=range]{padding:0;border:0;accent-color:var(--pri);background:none}
+.log li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.log svg{width:40px;height:40px;flex:none}
+.log .hand{font-size:19px}
+.week{display:grid;grid-template-columns:auto repeat(7,minmax(0,1fr));gap:4px 6px;align-items:center;margin-bottom:8px}
+.week svg{width:100%;max-width:34px;height:auto;display:block;margin:auto}
+.week .dl{font-size:12px;color:var(--mute);text-align:center}
+.week .who{font-size:13px;font-weight:700;padding-right:4px;max-width:9ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.week .blank{width:22px;height:22px;border-radius:50%;border:1.5px dashed var(--line);margin:auto}
+</style>
+<section class="tab" id="checkin">
+  <div class="cols">
+    <div>
+      <h2>How are you feeling right now?</h2>
+      <div class="mg" id="mg" role="group" aria-label="Moods"></div>
+      <label for="lvl">How much? <span id="lvlv">3</span> of 5</label>
+      <input type="range" id="lvl" min="1" max="5" value="3">
+      <label for="note">Say a little more (optional)</label>
+      <input id="note" maxlength="140" placeholder="e.g. long day, come cuddle me" data-fp="e.g. long day, need to vent">
+      <div class="row" style="margin-top:16px"><button class="pri" id="saveMood">Share my mood</button><span class="mute small" id="moodMsg"></span></div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">This week</h3><div class="week" id="week"></div>
+      <h3>Recent check-ins</h3><ul class="clean log" id="log"></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.qd h2{font-size:clamp(24px,4vw,32px)}
+.qd .ans{background:var(--blush);border-radius:14px;padding:12px 14px;margin:10px 0}
+.qd .ans b{font-size:13px;color:var(--mute);display:block}
+.past li{padding:12px 0;border-bottom:1px solid var(--line)}
+.past .hand{font-size:19px}
+.jarw{display:flex;gap:16px;align-items:center}
+.jarw svg{flex:none}
+.slip{background:var(--paper);border:1.5px solid var(--line);border-radius:6px;padding:14px 16px;margin:14px 0;transform:rotate(-1deg);box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.song{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.song .disc{flex:none;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,var(--sun) 0 18%,#2a0b16 19% 100%)}
+.song b{display:block}
+.song a{color:var(--pri);font-weight:700}
+</style>
+<section class="tab" id="today" hidden>
+  <div class="cols">
+    <div>
+      <div class="card qd"><p class="mute small" id="qdate">Question of the day</p><h2 id="qtext">…</h2><div id="qp"></div><div id="qme"></div></div>
+      <h3>Past questions</h3><ul class="clean past" id="qpast"></ul>
+    </div>
+    <div>
+      <div class="card"><h3 style="margin-top:0" data-f="Note jar">Love jar</h3>
+        <div class="jarw"><svg id="jarsvg" width="96" height="120" viewBox="0 0 96 120" aria-hidden="true"></svg>
+          <div><p id="jarc" style="margin:0 0 10px">No notes from them yet.</p><button class="pri" id="jarPull">Pull a note</button></div></div>
+        <div id="slip" class="slip" hidden></div>
+        <form id="jf"><label for="jt">Drop a note in the jar for <span class="pname">them</span></label><textarea id="jt" maxlength="280" required style="min-height:90px" placeholder="I love the way you…" data-fp="You always make me laugh when…"></textarea><div class="row" style="margin-top:10px"><button class="pri">Drop it in</button><span class="mute small" id="jmsg"></span></div></form>
+      </div>
+      <div class="card" style="margin-top:16px"><h3 style="margin-top:0">Latest songs</h3><div id="songs"></div>
+        <a class="golink" href="#music">Open Music →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.golink{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--pri);text-decoration:none}
+.deck{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:center;background:var(--blush);border-radius:28px;padding:clamp(18px,3vw,30px);margin-bottom:26px}
+@media(max-width:720px){.deck{grid-template-columns:minmax(0,1fr)}.deck .tt{max-width:330px;margin:auto}}
+.tt{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+.tt .vinyl{transform-box:view-box;transform-origin:140px 125px}
+.tt .arm{transform-box:view-box;transform-origin:282px 40px;transition:transform .9s ease;transform:rotate(-26deg)}
+.deck.playing .tt .vinyl{animation:spin 1.8s linear infinite}
+.deck.playing .tt .arm{transform:rotate(0deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.np small{color:var(--mute);font-weight:700;font-size:13px}
+.np h2{margin:.25em 0 .1em;font-size:clamp(26px,4.4vw,40px);overflow-wrap:anywhere}
+.np .by{color:var(--mute);margin:0 0 8px}
+.np .hand{margin:8px 0 0}
+#player:empty{display:none}
+#player{margin-top:14px;border-radius:14px;overflow:hidden;background:#000}
+#player iframe{width:100%;border:0;display:block}
+.reacts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.reacts button{min-height:36px;padding:0 12px;font-size:13px}
+.reacts button[aria-pressed=true]{background:var(--pri);color:var(--onpri);border-color:transparent}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--blush);color:var(--pri);margin-left:4px;white-space:nowrap}
+.msong{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cover{width:64px;height:64px;border-radius:10px;object-fit:cover;display:block}
+.msong b{font-size:17px}
+.msong .new{background:var(--sun);color:#2a0b16;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.mtools{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.mtools a,.mtools button{font-size:13px;min-height:36px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700}
+.mtools a{background:var(--pri);color:var(--onpri)}
+.mtools .on{background:var(--sun);color:#2a0b16;border-color:transparent}
+label.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px;margin-top:14px}
+label.chk input{width:22px;height:22px;accent-color:var(--pri);flex:none}
+</style>
+<section class="tab" id="music" hidden>
+  <div class="deck" id="deck"><div id="deckart"></div><div><div id="deckinfo" class="np"></div><div id="player"></div></div></div>
+  <div class="cols">
+    <form id="songf" class="card">
+      <h2>Share a song</h2>
+      <label for="ml">Link (Spotify, YouTube, Apple Music, Audiomack…)</label>
+      <input id="ml" type="url" maxlength="400" placeholder="Paste the link here" autocomplete="off">
+      <p class="mute small" id="mlh" style="margin:6px 0 0">In Spotify: tap ⋯ → Share → Copy link, then paste it here.</p>
+      <label for="mt">Song</label><input id="mt" maxlength="90" required placeholder="Song title">
+      <label for="ma">Artist</label><input id="ma" maxlength="70" placeholder="Who sings it">
+      <label for="mtag">Vibe</label>
+      <select id="mtag"><option value="">No label</option><option value="ours">Reminds me of us</option><option value="love">Love song</option><option value="miss">For when you miss me</option><option value="vibe">Just vibes</option><option value="hype">Hype</option><option value="night">Late night</option><option value="slow">Slow dance</option><option value="sad">Sad hours</option></select>
+      <label for="mn">Why are you sharing it?</label><textarea id="mn" maxlength="220" style="min-height:80px" placeholder="Listen to the second verse…"></textarea>
+      <label class="chk"><input type="checkbox" id="mpin"> Add to our soundtrack</label>
+      <div class="row" style="margin-top:14px"><button class="pri">Share it</button><span class="mute small" id="mmsg2"></span></div>
+    </form>
+    <div>
+      <div class="seg" id="mfil"><button type="button" data-mf="all" aria-pressed="true">All</button><button type="button" data-mf="them" aria-pressed="false" class="pname-btn">From them</button><button type="button" data-mf="me" aria-pressed="false">From me</button><button type="button" data-mf="pin" aria-pressed="false">Our soundtrack</button><button type="button" data-mf="new" aria-pressed="false">New to me</button></div>
+      <p class="mute small" id="mstat"></p>
+      <div id="mlist"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.envs li{margin-bottom:10px}
+.envs button{width:100%;display:flex;gap:14px;align-items:center;text-align:left;border-radius:16px;padding:12px 14px;min-height:72px}
+.envs svg{flex:none}
+.envs b{display:block;font-family:var(--fd,Fraunces),serif;font-size:17px}
+.envs .ow{color:var(--pri);font-weight:700;font-size:14px}
+.ov{position:fixed;inset:0;background:rgba(26,10,18,.6);display:grid;place-items:center;padding:16px;z-index:40}
+.ov[hidden]{display:none}
+.paper{background:var(--paper);color:var(--ink);border-radius:8px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:clamp(22px,5vw,44px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.lined{background-image:repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px)}
+.paper .hand.body{font-size:26px;white-space:pre-wrap;line-height:34px}
+.paper h3{margin-top:0}
+.paper img{width:100%;height:auto;border-radius:6px;display:block}
+</style>
+<section class="tab" id="letters" hidden>
+  <div class="cols">
+    <form id="lf" class="card">
+      <h2>Write a letter</h2>
+      <label for="lt">Title</label><input id="lt" maxlength="80" required placeholder="For my favourite person">
+      <label for="lw">Open when…</label>
+      <select id="lw"><option value="">Read it now</option><option value="sad">you're sad</option><option value="miss">you miss me</option><option value="sleep">you can't sleep</option><option value="mad">you're mad at me</option><option value="bad">you had a bad day</option><option value="smile">you need a smile</option><option value="bday">it's your birthday</option><option value="anniv">it's our anniversary</option></select>
+      <label for="lb">Your letter</label><textarea id="lb" required maxlength="8000" placeholder="Dear you…"></textarea>
+      <div class="row" style="margin-top:14px"><button class="pri">Seal and send</button><span class="mute small" id="lmsg"></span></div>
+    </form>
+    <div>
+      <div class="seg" id="lseg"><button type="button" data-lv="in" aria-pressed="true">To me</button><button type="button" data-lv="out" aria-pressed="false">From me</button></div>
+      <ul class="clean envs" id="ll"></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.mform{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;align-items:start;margin-bottom:26px}
+@media(max-width:600px){.mform{grid-template-columns:minmax(0,1fr)}}
+.drop{width:150px;aspect-ratio:1;border:2px dashed var(--line);border-radius:16px;display:grid;place-items:center;text-align:center;color:var(--mute);cursor:pointer;overflow:hidden;background:var(--blush);font-weight:700;font-size:14px;padding:8px}
+.drop img{width:100%;height:100%;object-fit:cover}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.pol{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px}
+.pol button{background:#fff;color:#2a0b16;border:0;border-radius:4px;padding:10px 10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.12);text-align:left;display:block;min-height:0;transition:transform .2s}
+.pol button:nth-child(odd){transform:rotate(-1.5deg)}.pol button:nth-child(even){transform:rotate(1.2deg)}
+.pol button:hover{transform:rotate(0) scale(1.02)}
+.pol img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#eee}
+.pol .hand{font-family:Caveat,cursive;font-size:20px;display:block;margin-top:8px;line-height:1.15}
+.pol small{color:#83566a}
+</style>
+<section class="tab" id="memories" hidden>
+  <form id="mf" class="card mform">
+    <label class="drop" id="drop"><span id="dropt">Choose a photo</span><input type="file" id="mfile" accept="image/*" required></label>
+    <div>
+      <h2 style="margin-bottom:0">Add a memory</h2>
+      <label for="mc">Caption</label><input id="mc" maxlength="120" placeholder="Our first suya date">
+      <label for="md">When</label><input id="md" type="date">
+      <div class="row" style="margin-top:14px"><button class="pri" id="msave">Save memory</button><span class="mute small" id="mmsg"></span></div>
+    </div>
+  </form>
+  <div class="pol" id="pol"></div>
+</section>
+
+<style>
+.gp{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:22px}
+.gp button{border-radius:18px;text-align:left;padding:14px 16px;min-height:84px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.gp button b{font-family:var(--fd,Fraunces),serif;font-size:18px}
+.gp button span{font-size:13px;color:var(--mute);font-weight:400}
+.gp button[aria-pressed=true]{border-color:var(--pri);background:var(--blush);box-shadow:inset 0 0 0 1.5px var(--pri)}
+.gp .yt{color:var(--pri)!important;font-weight:700!important}
+.ga{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:clamp(16px,3vw,28px);min-height:300px}
+.gs{font-weight:700;font-size:18px;margin:0 0 14px}
+.ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,330px)}
+.ttt button{aspect-ratio:1;border-radius:16px;font:700 clamp(36px,9vw,56px) var(--fd,Fraunces),serif;padding:0;background:var(--blush);border:0}
+.c4{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;background:var(--berry);padding:10px;border-radius:18px;width:min(100%,440px)}
+.c4 button{aspect-ratio:1;border-radius:50%;border:0;padding:0;min-height:0;background:var(--bg)}
+.c4 .R{background:#ff4d6d}.c4 .Y{background:var(--sun)}
+.c4 .lst{box-shadow:inset 0 0 0 3px rgba(255,255,255,.8)}
+.wyr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.wyr{grid-template-columns:1fr}}
+.wyr button{border-radius:20px;min-height:120px;padding:16px;font-size:18px;font-weight:700;text-align:left;line-height:1.3;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px}
+.wyr button[aria-pressed=true]{background:var(--blush);border-color:var(--pri)}
+.wyr small{font-weight:500;color:var(--mute);font-size:13px}
+.qcard{background:var(--berry);color:#fff;border-radius:22px;padding:clamp(22px,5vw,44px);min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;max-width:560px}
+.qcard p{font-family:var(--fd,Fraunces),serif;font-size:clamp(22px,4vw,30px);line-height:1.2;margin:0}
+.qcard small{color:#ffd7e1}
+.kb{display:flex;flex-wrap:wrap;gap:6px;max-width:560px}
+.kb button{min-width:42px;padding:0;border-radius:10px;font-weight:700}
+.kb .ok{background:#3cc6a0;color:#06291f;border-color:transparent}.kb .no{opacity:.35;text-decoration:line-through}
+.mask{font:700 clamp(26px,6vw,40px) var(--fd,Fraunces),serif;letter-spacing:.18em;margin:6px 0 10px;overflow-wrap:anywhere}
+.lives{display:flex;gap:4px;margin-bottom:12px}
+.rps{display:flex;gap:12px;flex-wrap:wrap}
+.rps button{width:110px;height:120px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:700}
+.rps button[aria-pressed=true]{background:var(--blush);border-color:var(--pri);box-shadow:inset 0 0 0 1.5px var(--pri)}
+.vs{display:flex;gap:18px;align-items:center;margin:16px 0;flex-wrap:wrap}
+.vs div{text-align:center;font-weight:700}
+.score{font:700 28px var(--fd,Fraunces),serif}
+</style>
+<section class="tab" id="games" hidden>
+  <h2>Bored? Pick a game</h2>
+  <div class="gp" id="gp"></div>
+  <div class="ga" id="ga"></div>
+</section>
+
+<style>
+.rl li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.rl input[type=checkbox]{width:24px;height:24px;margin-top:2px;accent-color:var(--pri);flex:none}
+.rl .t{flex:1}
+.rl .done .t b{text-decoration:line-through;opacity:.6}
+.rl .od{color:#d64045;font-weight:700}
+.rg{font:700 13px "DM Sans";color:var(--mute);margin:18px 0 0}
+</style>
+<section class="tab" id="reminders" hidden>
+  <div class="cols">
+    <form id="rf" class="card">
+      <h2>Add a reminder</h2>
+      <label for="rt">What</label><input id="rt" maxlength="140" required placeholder="Call me before you sleep">
+      <label for="rd">When (optional)</label><input id="rd" type="datetime-local">
+      <label for="rw">For</label><select id="rw"><option value="both">Both of us</option><option value="me">Me</option><option value="them">them</option></select>
+      <div class="row" style="margin-top:14px"><button class="pri">Add reminder</button></div>
+      <p class="mute small" id="rnote">Reminders pop up here when they're due while the page is open.</p>
+    </form>
+    <div id="rl" class="rl"></div>
+  </div>
+</section>
+
+<style>
+.us{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.big{font:700 clamp(44px,9vw,68px)/1 var(--fd,Fraunces),serif;color:var(--pri);margin:6px 0}
+.bl li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.bl input[type=checkbox]{width:22px;height:22px;accent-color:var(--pri);flex:none}
+.bl .done span{text-decoration:line-through;opacity:.6}
+.bl span{flex:1;overflow-wrap:anywhere}
+.idea{font:700 22px/1.25 var(--fd,Fraunces),serif;min-height:56px;margin:8px 0 12px}
+.skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:6px}
+.skins button{border-radius:16px;padding:0;overflow:hidden;min-height:0;display:flex;flex-direction:column;align-items:stretch;text-align:left;background:var(--card)}
+.skins .sw{height:70px;position:relative;background-size:auto 100%;background-repeat:repeat-x;background-position:right center}
+.skins .sw i{position:absolute;left:10px;bottom:10px;width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.skins .sw u{position:absolute;left:36px;bottom:13px;height:14px;width:40%;border-radius:4px;text-decoration:none}
+.skins b{padding:8px 10px;font-size:14px}
+.skins button[aria-pressed=true]{box-shadow:0 0 0 3px var(--pri);border-color:transparent}
+#skincard{grid-column:1/-1}
+</style>
+<section class="tab" id="ustwo" hidden>
+  <div class="us">
+    <div class="card" id="spacecard" hidden><h3 style="margin-top:0">Your space</h3>
+      <p class="mute small" style="margin:0">Invite code</p>
+      <div class="scode" id="scode">—</div>
+      <p class="mute small" id="sstat"></p>
+      <div class="row"><button class="pri" id="sinv" type="button">Send invite link</button></div>
+      <label for="skind">This space is for</label>
+      <select id="skind"><option value="couple">Partners</option><option value="friends">Friends</option></select>
+      <div class="row" style="margin-top:14px"><button id="sleave" type="button">Leave this space</button></div>
+      <p class="mute small">Leaving takes you out of this space. Everything you both added stays with the other person.</p></div>
+    <div class="card" id="skincard"><h3 style="margin-top:0">Your theme</h3><p class="mute small" id="skinp">Pick a look. Each of you can choose your own.</p><div class="skins" id="skins" role="group" aria-label="Themes"></div></div>
+    <div class="card"><h3 style="margin-top:0" data-f="Friends for">Together for</h3><div class="big" id="days">—</div><p class="mute" id="daysl">Set the day it all started</p>
+      <label for="since" data-f="We've been friends since">We've been together since</label><input type="date" id="since"></div>
+    <div class="card"><h3 style="margin-top:0" data-f="Next hangout">Next date</h3><div class="big" id="cd">—</div><p class="mute" id="cdl">Plan something to look forward to</p>
+      <label for="ndt">What</label><input id="ndt" maxlength="60" placeholder="Dinner at our spot">
+      <label for="ndd">When</label><input type="date" id="ndd">
+      <div class="row" style="margin-top:12px"><button id="ndsave">Save date</button></div></div>
+    <div class="card"><h3 style="margin-top:0" data-f="Hangout idea spinner">Date idea spinner</h3>
+      <div class="seg" id="iseg"><button type="button" data-it="any" aria-pressed="true">Any</button><button type="button" data-it="home" aria-pressed="false">At home</button><button type="button" data-it="out" aria-pressed="false">Going out</button><button type="button" data-it="cheap" aria-pressed="false">Low budget</button></div>
+      <p class="idea" id="idea" data-f="Tap spin for a hangout idea.">Tap spin for a date idea.</p>
+      <div class="row"><button class="pri" id="spin">Spin</button><button id="ideaAdd" disabled>Add to bucket list</button></div></div>
+    <div class="card"><h3 style="margin-top:0">Our bucket list</h3>
+      <form id="bf" class="row" style="flex-wrap:nowrap"><input id="bt" maxlength="100" required placeholder="Watch the sunrise at the beach"><button class="pri" style="flex:none">Add</button></form>
+      <ul class="clean bl" id="bl"></ul></div>
+    <div class="card"><h3 style="margin-top:0">Names</h3><p class="mute small" data-f="What your friend sees you as.">What your love sees you as.</p>
+      <form id="nf" class="row" style="flex-wrap:nowrap"><input id="nn" maxlength="24" required aria-label="Your name"><button style="flex:none">Save</button></form>
+      <label for="ct">What you call them</label><p class="mute small" style="margin:0 0 6px">Only you see this. Leave it empty to use the name they picked.</p>
+      <form id="cf" class="row" style="flex-wrap:nowrap"><input id="ct" maxlength="24" placeholder="Their own name"><button style="flex:none">Save</button></form></div>
+    <div class="card" id="acct" hidden><h3 style="margin-top:0">This device</h3><p class="mute small" id="acctwho"></p>
+      <div class="row"><button id="notif">Turn on notifications</button><button id="signout">Sign out</button></div>
+      <p class="mute small">Tip: add this page to your home screen (Share → Add to Home Screen on iPhone, ⋮ → Add to Home screen on Android) so it opens like an app.</p></div>
+  </div>
+</section>
+</main>
+
+<div class="ov" id="ov" hidden><div class="paper" id="pap" role="dialog" aria-modal="true"></div></div>
+<div class="ov" id="hi" hidden><form class="paper" id="hif" style="max-width:420px">
+  <h3>Hi! What should we call you?</h3><p class="mute" data-f="Your friend will see this name next to your mood, letters and moves.">Your love will see this name next to your mood, letters and moves.</p>
+  <input id="hin" maxlength="24" required placeholder="e.g. Tolu" aria-label="Your name"><div class="row" style="margin-top:14px"><button class="pri">Let's go</button></div>
+</form></div>
+<div class="ov" id="gate" hidden><div class="paper" style="max-width:420px">
+  <h3>Us Two</h3><p class="mute" id="gtxt">Sign in to open your shared space.</p><p class="mute small" style="margin-top:-6px">New here? Tap Create account (or Continue with Google), then start a space or join one with a code.</p>
+  <div id="inapp" hidden style="background:var(--sun);color:#2a0b16;border-radius:14px;padding:12px 14px;margin-bottom:14px"><b>You opened this inside another app.</b> Google sign-in doesn't work here. <a id="inappgo" href="#" style="color:#2a0b16;font-weight:700">Open in Chrome</a>, or sign in with email below.</div>
+  <div id="gin">
+    <button class="pri" id="gG" style="width:100%">Continue with Google</button>
+    <p class="mute small" id="ghint">Opened from WhatsApp or Instagram? Google sign-in may not work there. Use email below, or open the link in Chrome or Safari.</p>
+    <form id="gE"><label for="ge">Email</label><input id="ge" type="email" autocomplete="email" required>
+      <label for="gp">Password</label><input id="gp" type="password" autocomplete="current-password" minlength="6" required>
+      <div class="row" style="margin-top:12px"><button class="pri" data-mode="in">Sign in</button><button data-mode="up">Create account</button><button type="button" class="x" id="gF">Forgot password?</button></div></form>
+  </div>
+  <button id="gOut" hidden>Sign out</button>
+  <p class="small" id="gMsg" role="status"></p>
+</div></div>
+<div class="ov" id="pair" hidden><div class="paper" style="max-width:460px">
+  <div id="pStart">
+    <h3>Set up your space</h3>
+    <p class="mute">A space is where the two of you share moods, letters, games and memories. Nobody else can see it.</p>
+    <form id="pJoin" class="pbox">
+      <b>Got an invite code?</b>
+      <div class="row" style="flex-wrap:nowrap;margin-top:8px"><input id="pjc" maxlength="8" autocomplete="off" autocapitalize="characters" placeholder="e.g. K7TQ2M" aria-label="Invite code"><button class="pri" style="flex:none">Join</button></div>
+    </form>
+    <div class="pbox">
+      <b>Or start a new space</b>
+      <p class="mute small" style="margin:4px 0 8px">Who's it for?</p>
+      <div class="kinds"><label><input type="radio" name="pk" value="couple" checked> My partner</label><label><input type="radio" name="pk" value="friends"> A friend</label></div>
+      <button class="pri" id="pCreate" type="button" style="margin-top:12px">Create my space</button>
+    </div>
+  </div>
+  <div id="pDone" hidden>
+    <h3>Your space is ready</h3>
+    <p class="mute">Send this code to the person you want in here. They sign up, then type it in or tap your link.</p>
+    <div class="scode" id="pCode">——</div>
+    <p class="small mute" id="pLink" style="overflow-wrap:anywhere"></p>
+    <div class="row"><button class="pri" id="pShare" type="button">Send invite link</button><button id="pOpen" type="button">Open my space</button></div>
+  </div>
+  <p class="small" id="pMsg" role="status"></p>
+</div></div>
+<div id="toast" role="status" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:500;z-index:60;max-width:92vw" hidden></div>
+
+<script src="config.js"></script>
+<script src="../js/skins.js"></script>
+<script src="app.js"></script>
+</body></html>
