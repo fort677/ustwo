@@ -425,7 +425,7 @@ function start(){
 
 /* ---------- backend: Claude artifact ---------- */
 async function bootClaude(){B.kind='claude';
- const [d,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);db=d;
+ const CB=window.US_DEMO||window.claude;const [d,u]=await Promise.all([CB.use('db'),CB.use('user')]);db=d;
  if(!db){banner('Sign in to Claude to save and see each other’s updates.');return}
  me=u?await u.id():null;if(!me){banner('Sign in to Claude to save and see each other’s updates.');db=null;return}
  const cw=u?await u.can('data.write'):null;if(cw===false){ro=true;banner('You can see this page but can’t add to it yet. Ask for Editor access.')}
@@ -764,7 +764,7 @@ $('#spb')?.addEventListener('click',openSpaces);
 
 /* boot */
 rMoodGrid();route();renderAll();rWheel();$('#pdate').min=ymd(new Date());
-(async()=>{const isClaude=()=>window.claude&&typeof window.claude.use==='function';
+(async()=>{const isClaude=()=>!!window.US_DEMO||(window.claude&&typeof window.claude.use==='function');
  const cfg=window.US_CONFIG,ready=cfg&&cfg.firebase&&cfg.firebase.apiKey&&!/PASTE/.test(cfg.firebase.apiKey);
  // Inside Claude the runtime can appear a moment after load; only wait when no Firebase settings exist.
  for(let i=0;i<8&&!isClaude()&&!ready;i++)await new Promise(r=>setTimeout(r,200));
