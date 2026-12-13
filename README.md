@@ -8,7 +8,7 @@ Anyone can sign up. Each person starts a **space** or joins one with a six-lette
 
 - `index.html`: the landing page
 - `app/`: the app itself
-- `js/skins.js`: the six themes (Pink, Dark, White, Lavender, Rose gold, Midnight blue), shared by both
+- `js/skins.js`: the eleven themes (Pink, Dark, White, Lavender, Rose gold, Midnight blue, Vampire, Gothic, Sunset pop, Ocean, Lime fizz), shared by both
 
 It runs on **GitHub Pages** (the website) with **Firebase** (sign-in and the database). Setup takes about 20 minutes and you only do it once.
 
