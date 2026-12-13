@@ -1,6 +1,8 @@
 # Us Two (public version)
 
-A private little app for two people, for partners or best friends: moods, a question of the day, letters, a love jar (a note jar for friends), songs, photo memories, six games, reminders and date or hangout ideas.
+A private little app for two people, for partners or best friends: moods, a question of the day, letters with voice notes, a love jar (a note jar for friends), songs, photo memories, nine games, a spin-the-wheel for date ideas, a date planner with reminders, daydreams, daily stickers and reminders.
+
+One account can be in several spaces (say, one with a partner and others with friends) and switch between them with the **Spaces** button at the top.
 
 Anyone can sign up. Each person starts a **space** or joins one with a six-letter **invite code**. A space holds two people, and only they can see what's inside.
 

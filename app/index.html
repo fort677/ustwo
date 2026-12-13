@@ -39,10 +39,12 @@ button:disabled{opacity:.45;cursor:default}
 <style>
 .top{background:var(--topbg,var(--berry));color:#fff;padding:22px 0 0}
 .top h1{font-family:var(--fh,var(--fd,Fraunces)),Georgia,serif}
-.skinb{position:absolute;top:14px;right:max(4vw,16px);background:rgba(0,0,0,.25);color:#fff;border-color:rgba(255,255,255,.35);min-height:38px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:0 14px;font-weight:700}
+.topb{position:absolute;top:14px;right:max(4vw,16px);display:flex;gap:8px;z-index:2}
+.skinb{background:rgba(0,0,0,.25);cursor:pointer;color:#fff;border-color:rgba(255,255,255,.35);min-height:38px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:0 14px;font-weight:700}
 .top{position:relative}
 .top .wrap{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
-.top h1{font-size:clamp(32px,6vw,48px);margin:0;padding-right:110px}
+.top h1{font-size:clamp(32px,6vw,48px);margin:0;padding-right:230px}
+@media(max-width:520px){.top h1{padding-right:0;margin-top:34px}.skinb span{display:none}.skinb{padding:0 11px}}
 .top .sub{color:var(--subc,#ffd7e1);margin:4px 0 0}
 .nud{display:flex;flex-wrap:wrap;gap:8px}
 .nud button{background:rgba(0,0,0,.32);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#fff;border-color:rgba(255,255,255,.35);display:inline-flex;gap:8px;align-items:center}
@@ -62,7 +64,7 @@ button:disabled{opacity:.45;cursor:default}
 [data-kind=friends] .c-only{display:none!important}
 </style>
 <div id="banner" class="banner" hidden></div>
-<header class="top"><a class="skinb" href="#ustwo" id="skinb"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-1 1-2-.7-1.2 0-2.5 1.5-2.5H17a4 4 0 0 0 4-4C21 7 17 3 12 3z" fill="#fff"/><circle cx="7.5" cy="11" r="1.6" fill="#ff4d6d"/><circle cx="10" cy="7" r="1.6" fill="#ffc533"/><circle cx="15" cy="7" r="1.6" fill="#3cc6a0"/></svg>Theme</a><div class="wrap">
+<header class="top"><div class="topb"><button type="button" class="skinb" id="spb" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3.4" fill="#ffc533"/><circle cx="16" cy="9" r="3.4" fill="#ff7a9a"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M10 20c0-4 3-6 6-6s6 2 6 6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Spaces</span></button><a class="skinb" href="#ustwo" id="skinb"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-1 1-2-.7-1.2 0-2.5 1.5-2.5H17a4 4 0 0 0 4-4C21 7 17 3 12 3z" fill="#fff"/><circle cx="7.5" cy="11" r="1.6" fill="#ff4d6d"/><circle cx="10" cy="7" r="1.6" fill="#ffc533"/><circle cx="15" cy="7" r="1.6" fill="#3cc6a0"/></svg><span>Theme</span></a></div><div class="wrap">
   <div><h1>Us Two</h1><p class="sub" id="sub">Your little shared corner</p></div>
   <div class="nud" aria-label="Send something">
     <button data-nudge="kiss" class="c-only"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C3 14 2 8 6 5.5 9 3.6 11 5.5 12 7c1-1.5 3-3.4 6-1.5 4 2.5 3 8.5-6 15.5z" fill="#ff7a9a"/></svg>Send a kiss</button>
@@ -82,6 +84,10 @@ button:disabled{opacity:.45;cursor:default}
 .lvl{color:var(--pri);letter-spacing:2px;font-size:12px;white-space:nowrap}
 .pc .hand{margin:4px 0 0;max-width:30ch}
 .pt{font-size:13px;color:var(--mute)}
+.pc.stale .face{filter:grayscale(.25) drop-shadow(0 6px 0 rgba(0,0,0,.08));animation:droop 3s ease-in-out infinite}
+@keyframes droop{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg) translateY(2px)}}
+.sharebtn{margin-top:8px;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--pri);color:var(--onpri);font-weight:700;font-size:14px;text-decoration:none}
+.week .miss svg{opacity:.55}
 .beat{width:clamp(34px,6vw,54px);animation:beat 1.6s ease-in-out infinite}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
 .float{position:fixed;bottom:0;pointer-events:none;animation:up 2.6s ease-out forwards;z-index:50}
@@ -110,7 +116,7 @@ ul.clean{list-style:none;margin:0;padding:0}
 details summary{cursor:pointer;font-weight:700;color:var(--pri);padding:10px 0}
 </style>
 <nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs">
-  <a href="#checkin">Mood</a><a href="#today">Today <span class="bd" id="b-today"></span></a><a href="#music">Music <span class="bd" id="b-music"></span></a><a href="#letters">Letters <span class="bd" id="b-letters"></span></a><a href="#memories">Memories</a><a href="#games">Games <span class="bd" id="b-games"></span></a><a href="#reminders">Reminders <span class="bd" id="b-rem"></span></a><a href="#ustwo">Us</a>
+  <a href="#checkin">Mood</a><a href="#today">Today <span class="bd" id="b-today"></span></a><a href="#music">Music <span class="bd" id="b-music"></span></a><a href="#letters">Letters <span class="bd" id="b-letters"></span></a><a href="#memories">Memories</a><a href="#games">Games <span class="bd" id="b-games"></span></a><a href="#dates"><span data-f="Hangouts">Dates</span> <span class="bd" id="b-dates"></span></a><a href="#dreams">Dreams</a><a href="#reminders">Reminders <span class="bd" id="b-rem"></span></a><a href="#ustwo">Us</a>
 </div></nav>
 
 <main class="wrap">
@@ -244,6 +250,14 @@ label.chk input{width:22px;height:22px;accent-color:var(--pri);flex:none}
 .envs svg{flex:none}
 .envs b{display:block;font-family:var(--fd,Fraunces),serif;font-size:17px}
 .envs .ow{color:var(--pri);font-weight:700;font-size:14px}
+.vtag{display:inline-flex;gap:4px;align-items:center;color:var(--pri);font-weight:700;font-size:13px;margin-left:8px;vertical-align:middle}
+.vrec{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.vbtn{display:inline-flex;gap:8px;align-items:center;font-weight:700}
+.vbtn.rec{background:#d64045;color:#fff;border-color:transparent;animation:recp 1.2s ease-in-out infinite}
+@keyframes recp{50%{box-shadow:0 0 0 6px rgba(214,64,69,.25)}}
+.vrec audio{width:100%;max-width:340px;height:40px}
+.vplay{margin:14px 0;padding:12px 14px;border-radius:14px;background:var(--blush)}
+.vplay audio{width:100%}
 .ov{position:fixed;inset:0;background:rgba(26,10,18,.6);display:grid;place-items:center;padding:16px;z-index:40}
 .ov[hidden]{display:none}
 .paper{background:var(--paper);color:var(--ink);border-radius:8px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:clamp(22px,5vw,44px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -260,6 +274,9 @@ label.chk input{width:22px;height:22px;accent-color:var(--pri);flex:none}
       <label for="lw">Open when…</label>
       <select id="lw"><option value="">Read it now</option><option value="sad">you're sad</option><option value="miss">you miss me</option><option value="sleep">you can't sleep</option><option value="mad">you're mad at me</option><option value="bad">you had a bad day</option><option value="smile">you need a smile</option><option value="bday">it's your birthday</option><option value="anniv">it's our anniversary</option></select>
       <label for="lb">Your letter</label><textarea id="lb" required maxlength="8000" placeholder="Dear you…"></textarea>
+      <div class="vrec"><button type="button" id="vbtn" class="vbtn"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span id="vlbl">Record a voice note</span></button><span class="mute small" id="vtime"></span>
+        <audio id="vprev" controls hidden></audio><button type="button" class="x" id="vdel" hidden>Remove voice note</button></div>
+      <p class="mute small" style="margin:4px 0 0">Optional. Up to 1 minute, sealed inside the letter.</p>
       <div class="row" style="margin-top:14px"><button class="pri">Seal and send</button><span class="mute small" id="lmsg"></span></div>
     </form>
     <div>
@@ -338,6 +355,96 @@ label.chk input{width:22px;height:22px;accent-color:var(--pri);flex:none}
 </section>
 
 <style>
+.wbox{position:relative;width:min(100%,420px);aspect-ratio:1;margin:4px auto 8px}
+.wbox svg{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 22px rgba(122,18,64,.25))}
+.wptr{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid var(--sun);z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26%;aspect-ratio:1;border-radius:50%;background:var(--card);color:var(--pri);border:5px solid var(--sun);font:700 clamp(15px,3.6vw,20px) var(--fd,Fraunces),serif;padding:0;min-height:0;box-shadow:0 6px 16px rgba(0,0,0,.2);z-index:2}
+.hub:active{transform:translate(-50%,-50%) scale(.95)}
+.bulb{fill:#fff7d1}
+.wbox.spinning .bulb{animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{fill:var(--sun)}}
+.wres{text-align:center;background:var(--blush);border-radius:18px;padding:14px;margin-top:6px}
+.wres h3{margin:2px 0 10px}.wres .row{justify-content:center}
+.pl li.plan{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.pl .t{flex:1}
+.pl .hand{font-size:19px}
+.tick{position:relative;flex:none;margin-top:2px}
+.tick input{position:absolute;opacity:0;width:28px;height:28px;margin:0;cursor:pointer}
+.tick span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--card)}
+.tick input:checked+span{background:#3cc6a0;border-color:#3cc6a0}
+.tick input:checked+span::after{content:"";width:10px;height:6px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
+.tick input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+.ptag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;margin-top:6px;background:var(--blush);color:var(--pri)}
+.ptag.done{background:#d8f5ec;color:#126b52}.ptag.skip{background:var(--line);color:var(--mute)}
+.plan.done b{text-decoration:line-through;text-decoration-color:#3cc6a0;text-decoration-thickness:2px}
+.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px;margin-top:14px}
+.chk input{width:22px;height:22px;accent-color:var(--pri);flex:none}
+.prow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px}
+</style>
+<section class="tab" id="dates" hidden>
+  <div class="cols">
+    <div class="card">
+      <h2 data-f="Spin for a hangout">Spin for a date</h2>
+      <div class="seg" id="wseg"><button type="button" data-wt="any" aria-pressed="true">Any</button><button type="button" data-wt="home" aria-pressed="false">At home</button><button type="button" data-wt="out" aria-pressed="false">Going out</button><button type="button" data-wt="cheap" aria-pressed="false">Low budget</button></div>
+      <div class="wbox" id="wbox"><div class="wptr" aria-hidden="true"></div><svg id="wsvg" viewBox="-212 -212 424 424" role="img" aria-label="Idea wheel"></svg><button type="button" class="hub" id="wspin">Spin</button></div>
+      <div class="wres" id="wres" hidden aria-live="polite"></div>
+      <p class="mute small" id="wlast"></p>
+    </div>
+    <div>
+      <form id="pf" class="card">
+        <h2 data-f="Plan a hangout">Plan a date</h2>
+        <label for="ptitle">What</label><input id="ptitle" maxlength="90" required placeholder="Dinner at our spot">
+        <div class="prow"><div><label for="pdate">Day</label><input id="pdate" type="date" required></div><div><label for="ptime">Time (optional)</label><input id="ptime" type="time"></div></div>
+        <label for="pplace">Where (optional)</label><input id="pplace" maxlength="80" placeholder="Lekki, or our place">
+        <label for="pnote">Note (optional)</label><input id="pnote" maxlength="140" placeholder="Wear the blue outfit">
+        <label class="chk"><input type="checkbox" id="prem" checked> Remind us the evening before and on the day</label>
+        <div class="row" style="margin-top:14px"><button class="pri">Save plan</button><span class="mute small" id="pcount"></span></div>
+        <p class="mute small" style="margin-bottom:0">It ticks itself off once the day has passed. Untick it if it didn’t happen.</p>
+      </form>
+      <div id="plist"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.dform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:end;margin-bottom:18px}
+.dform textarea{min-height:80px}
+@media(max-width:640px){.dform{grid-template-columns:minmax(0,1fr)}}
+.dfile{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px dashed var(--line);border-radius:12px;color:var(--mute);cursor:pointer;font-size:14px;font-weight:500;margin:0;overflow:hidden;max-width:100%}
+.dfile input{position:absolute;width:1px;height:1px;opacity:0}
+.dboard{columns:3 240px;column-gap:16px}
+.dream{break-inside:avoid;margin:0 0 16px;border-radius:26px 26px 26px 8px;padding:16px 18px 12px;background:linear-gradient(160deg,var(--dc),color-mix(in srgb,var(--dc) 45%,var(--card)));color:#2a0b16;box-shadow:0 8px 20px rgba(0,0,0,.08);position:relative}
+.dream img{width:100%;border-radius:16px;display:block;margin-bottom:10px}
+.dream .hand{font-size:25px;margin:6px 0 8px;color:#2a0b16}
+.dcat{font-size:12px;font-weight:700;background:rgba(255,255,255,.6);border-radius:999px;padding:2px 10px}
+.dmeta{color:#5c3a48}
+.dact{gap:2px;margin-top:4px}.dact .x{color:#5c3a48;display:inline-flex;gap:4px;align-items:center}.dact .x.on{color:#c21e56;font-weight:700}
+.dream.real{box-shadow:0 0 0 3px var(--sun),0 8px 20px rgba(0,0,0,.08)}
+.dream.real::after{content:"Came true ✨";position:absolute;top:12px;right:14px;font-size:12px;font-weight:700;background:var(--sun);border-radius:999px;padding:2px 10px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:14px 0;max-width:620px}
+.opts button{border-radius:16px;min-height:60px;text-align:left;padding:10px 16px;font-weight:700}
+.tl li{padding:12px 14px;border-radius:14px;background:var(--blush);margin-bottom:8px;font-weight:500}
+.tl li.lie{background:#ffe0e3;box-shadow:inset 0 0 0 2px #d64045}
+.tl li.truth{background:#d8f5ec}
+.trow{display:flex;gap:10px;align-items:center;margin-top:8px}.trow input[type=radio]{width:22px;height:22px;flex:none;accent-color:#d64045}
+.story{max-width:620px;padding:18px 22px}
+.story .hand{font-size:23px;line-height:34px;margin:0}
+.story .me{color:var(--pri)}.story .them{color:#c0661f}
+</style>
+<section class="tab" id="dreams" hidden>
+  <h2>Daydreams</h2>
+  <p class="mute" style="max-width:60ch">What you want the future to look like, for both of you. Add a dream, and tap “Me too” on theirs.</p>
+  <form id="df" class="card dform">
+    <div><label for="dtx">I dream that we…</label><textarea id="dtx" maxlength="280" required placeholder="…live somewhere with a balcony and grow tomatoes"></textarea></div>
+    <div><label for="dcat">Kind of dream</label><select id="dcat"><option value="home">Our home</option><option value="travel">Travel</option><option value="adv">Adventures</option><option value="family" data-f="People we love">Family</option><option value="work">Work &amp; money</option><option value="little" selected>Little things</option></select>
+      <label class="dfile" style="margin-top:10px"><input type="file" id="dfile" accept="image/*"><span id="dfn">Add a photo (optional)</span></label>
+      <div class="row" style="margin-top:10px"><button class="pri">Add daydream</button></div></div>
+  </form>
+  <div class="seg" id="dseg"></div>
+  <div class="dboard" id="dboard"></div>
+</section>
+
+<style>
 .rl li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
 .rl input[type=checkbox]{width:24px;height:24px;margin-top:2px;accent-color:var(--pri);flex:none}
 .rl .t{flex:1}
@@ -374,7 +481,25 @@ label.chk input{width:22px;height:22px;accent-color:var(--pri);flex:none}
 .skins .sw u{position:absolute;left:36px;bottom:13px;height:14px;width:40%;border-radius:4px;text-decoration:none}
 .skins b{padding:8px 10px;font-size:14px}
 .skins button[aria-pressed=true]{box-shadow:0 0 0 3px var(--pri);border-color:transparent}
-#skincard{grid-column:1/-1}
+#skincard,#stkcard{grid-column:1/-1}
+.btnl{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:700}
+.stkp{padding:6px 0}.stkp svg{vertical-align:-3px}
+.miles{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+.ms{flex:none;width:76px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.ms small{font-size:11px;line-height:1.2;color:var(--mute)}
+.mile.locked{opacity:.7}
+.stkall{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
+.sk{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.sk small{font-size:11px;color:var(--mute);line-height:1.2}
+.sk.no svg{filter:grayscale(1) opacity(.3)}
+.stk{filter:drop-shadow(0 3px 3px rgba(0,0,0,.18))}
+.gift{text-align:center}.gift h3{margin:10px 0 4px}.gift .row{justify-content:center;margin-top:14px}
+.gift .pop,.gift .pop2{display:inline-block;animation:popin .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popin{from{transform:scale(.2) rotate(-25deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.whatsnew li{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.whatsnew svg{flex:none}
+.spl li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.spl li.cur b{color:var(--pri)}
 </style>
 <section class="tab" id="ustwo" hidden>
   <div class="us">
@@ -385,19 +510,17 @@ label.chk input{width:22px;height:22px;accent-color:var(--pri);flex:none}
       <div class="row"><button class="pri" id="sinv" type="button">Send invite link</button></div>
       <label for="skind">This space is for</label>
       <select id="skind"><option value="couple">Partners</option><option value="friends">Friends</option></select>
-      <div class="row" style="margin-top:14px"><button id="sleave" type="button">Leave this space</button></div>
+      <div class="row" style="margin-top:14px"><button type="button" onclick="document.getElementById('spb').click()">Switch or add a space</button><button id="sleave" type="button">Leave this space</button></div>
       <p class="mute small">Leaving takes you out of this space. Everything you both added stays with the other person.</p></div>
     <div class="card" id="skincard"><h3 style="margin-top:0">Your theme</h3><p class="mute small" id="skinp">Pick a look. Each of you can choose your own.</p><div class="skins" id="skins" role="group" aria-label="Themes"></div></div>
     <div class="card"><h3 style="margin-top:0" data-f="Friends for">Together for</h3><div class="big" id="days">—</div><p class="mute" id="daysl">Set the day it all started</p>
       <label for="since" data-f="We've been friends since">We've been together since</label><input type="date" id="since"></div>
     <div class="card"><h3 style="margin-top:0" data-f="Next hangout">Next date</h3><div class="big" id="cd">—</div><p class="mute" id="cdl">Plan something to look forward to</p>
-      <label for="ndt">What</label><input id="ndt" maxlength="60" placeholder="Dinner at our spot">
-      <label for="ndd">When</label><input type="date" id="ndd">
-      <div class="row" style="margin-top:12px"><button id="ndsave">Save date</button></div></div>
-    <div class="card"><h3 style="margin-top:0" data-f="Hangout idea spinner">Date idea spinner</h3>
-      <div class="seg" id="iseg"><button type="button" data-it="any" aria-pressed="true">Any</button><button type="button" data-it="home" aria-pressed="false">At home</button><button type="button" data-it="out" aria-pressed="false">Going out</button><button type="button" data-it="cheap" aria-pressed="false">Low budget</button></div>
-      <p class="idea" id="idea" data-f="Tap spin for a hangout idea.">Tap spin for a date idea.</p>
-      <div class="row"><button class="pri" id="spin">Spin</button><button id="ideaAdd" disabled>Add to bucket list</button></div></div>
+      <div class="row" style="margin-top:12px"><a class="btnl" href="#dates" data-f="Plan or spin for a hangout">Plan or spin for a date</a></div></div>
+    <div class="card" id="stkcard"><h3 style="margin-top:0">Sticker book</h3><p class="mute small">Open Us Two each day to collect a sticker. Milestones unlock as the days add up.</p>
+      <div id="stkwho"></div>
+      <p class="rg">Milestones</p><div class="miles" id="stkmiles"></div>
+      <p class="rg" id="stkcount">Stickers</p><div class="stkall" id="stkall"></div></div>
     <div class="card"><h3 style="margin-top:0">Our bucket list</h3>
       <form id="bf" class="row" style="flex-wrap:nowrap"><input id="bt" maxlength="100" required placeholder="Watch the sunrise at the beach"><button class="pri" style="flex:none">Add</button></form>
       <ul class="clean bl" id="bl"></ul></div>
@@ -407,7 +530,8 @@ label.chk input{width:22px;height:22px;accent-color:var(--pri);flex:none}
       <form id="cf" class="row" style="flex-wrap:nowrap"><input id="ct" maxlength="24" placeholder="Their own name"><button style="flex:none">Save</button></form></div>
     <div class="card" id="acct" hidden><h3 style="margin-top:0">This device</h3><p class="mute small" id="acctwho"></p>
       <div class="row"><button id="notif">Turn on notifications</button><button id="signout">Sign out</button></div>
-      <p class="mute small">Tip: add this page to your home screen (Share → Add to Home Screen on iPhone, ⋮ → Add to Home screen on Android) so it opens like an app.</p></div>
+      <p class="mute small">Tip: add this page to your home screen (Share → Add to Home Screen on iPhone, ⋮ → Add to Home screen on Android) so it opens like an app.</p>
+      <button type="button" class="x" data-whatsnew style="padding:0">See what’s new</button></div>
   </div>
 </section>
 </main>
@@ -432,7 +556,7 @@ label.chk input{width:22px;height:22px;accent-color:var(--pri);flex:none}
 </div></div>
 <div class="ov" id="pair" hidden><div class="paper" style="max-width:460px">
   <div id="pStart">
-    <h3>Set up your space</h3>
+    <h3 id="pTitle">Set up your space</h3>
     <p class="mute">A space is where the two of you share moods, letters, games and memories. Nobody else can see it.</p>
     <form id="pJoin" class="pbox">
       <b>Got an invite code?</b>
@@ -453,6 +577,7 @@ label.chk input{width:22px;height:22px;accent-color:var(--pri);flex:none}
     <div class="row"><button class="pri" id="pShare" type="button">Send invite link</button><button id="pOpen" type="button">Open my space</button></div>
   </div>
   <p class="small" id="pMsg" role="status"></p>
+  <div class="row"><button type="button" id="pCancel" hidden>Cancel</button></div>
 </div></div>
 <div id="toast" role="status" style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:500;z-index:60;max-width:92vw" hidden></div>
 
